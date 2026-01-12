@@ -1,15 +1,32 @@
 "use client";
 
 import Card from "@/components/common/Card";
-import { PROPERTYLISTINGSAMPLE } from "@/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export default function Home() {
   const [visibleItems, setVisibleItems] = useState(8);
+  const [properties, setProperties] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const handleShowMore = () => {
     setVisibleItems((prev) => prev + 4);
   };
+
+  useEffect( () => {
+      const fetchProperties = async () => {
+        try {
+          const response = await axios.get("/api/properties");
+          setProperties(response.data);
+        } catch (error) {
+          console.log("Error fetching properties", error);
+        } finally {
+          setLoading(false);
+        }
+      };
+      fetchProperties();
+  }, [])
+
 
   return (
     <div className="px-6 lg:px-12 ">
@@ -27,7 +44,10 @@ export default function Home() {
       </div>
 
       <div className="my-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {PROPERTYLISTINGSAMPLE.slice(0, visibleItems).map(
+        {
+          loading && <p className="text-center text-2xl">Loading .... </p>
+        }
+        {properties.slice(0, visibleItems).map(
           ({
             name,
             address,
@@ -55,7 +75,7 @@ export default function Home() {
         )}
       </div>
 
-      {visibleItems < PROPERTYLISTINGSAMPLE.length && (
+      {visibleItems < properties.length && (
         <div className="flex flex-col items-center justify-center gap-4">
           <button
             onClick={handleShowMore}
