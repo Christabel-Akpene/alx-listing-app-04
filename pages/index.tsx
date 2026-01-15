@@ -2,6 +2,7 @@
 
 import Card from "@/components/common/Card";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import axios from "axios";
 
 export default function Home() {
@@ -57,19 +58,20 @@ export default function Home() {
             offers,
             image,
             discount,
-          }) => {
+          }, index) => {
             return (
-              <Card
-                key={name}
-                name={name}
-                address={address}
-                rating={rating}
-                category={category}
-                price={price}
-                offers={offers}
-                image={image}
-                discount={discount}
-              />
+              <Link href={`/property/${index}`} key={name}>
+                <Card
+                  name={name}
+                  address={address}
+                  rating={rating}
+                  category={category}
+                  price={price}
+                  offers={offers}
+                  image={image}
+                  discount={discount}
+                />
+              </Link>
             );
           }
         )}

@@ -1,5 +1,44 @@
 import { PropertyProps } from "@/interfaces";
+import { ReviewProps } from "@/interfaces";
 
+export const REVIEWS: ReviewProps[] = [
+  {
+    image: "/assets/person2.jpg",
+    name: "Kerry",
+    yearsOnALX: 3,
+    date: "March 2024",
+    tripType: "Family trip",
+    review:
+      "I simply don't have the words to describe how incredibly beautiful the villa and its surroundings are. This is a wonderful remote spot that is simply breathtaking.",
+  },
+  {
+    image: "/assets/person3.jpg",
+    name: "Pooja",
+    yearsOnALX: 1,
+    date: "March 2024",
+    tripType: "Family trip",
+    review:
+      "We stayed at this home for a family vacation of 7 adults (including 3 couples, 1 baby) and had a fantastic stay. The house was BEAUTIFUL and honestly better than shown in pictures.",
+  },
+  {
+    image: "/assets/person1.jpg",
+    name: "Ben",
+    yearsOnALX: 1,
+    date: "August 2023",
+    tripType: "Family trip",
+    review:
+      "I simply don't have the words to describe how incredibly beautiful the villa and its surroundings are. This is a wonderful remote spot that is simply breathtaking.",
+  },
+  {
+    image: "/assets/person4.jpg",
+    name: "Marnie",
+    yearsOnALX: 5,
+    date: "January 2023",
+    tripType: "Family trip",
+    review:
+      "We stayed at this home for a family vacation of 7 adults (including 3 couples, 1 baby) and had a fantastic stay. The house was BEAUTIFUL and honestly better than shown in pictures.",
+  },
+];
 
 
 export const PROPERTYLISTINGSAMPLE: PropertyProps[] = [

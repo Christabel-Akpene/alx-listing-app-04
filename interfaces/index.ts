@@ -19,12 +19,20 @@ export interface PropertyProps {
 }
 
 
-interface Button {
-  content: string;
-  onClick?: () => void;
+export interface ReviewProps {
+  image: string;
+  name: string;
+  yearsOnALX: number;
+  date: string;
+  tripType: string;
+  review: string;
 }
 
-interface Card {
-  title: string;
-  content: string;
+
+export interface BookingDetailsProps{
+  image: string,
+  price: number,
+  checkIn: string,
+  days: number,
+  propertyName: string
 }
